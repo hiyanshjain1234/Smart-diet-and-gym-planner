@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Diet & Gym Planner</title>
+<style>
+body{font-family:Arial;padding:40px}
+input,button{padding:8px;margin:5px}
+</style>
+</head>
+<body>
+
+<h2>BMI Calculator</h2>
+
+<input id="weight" placeholder="Weight (kg)">
+<input id="height" placeholder="Height (cm)">
+<button onclick="calcBMI()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<h2>Workout Plan</h2>
+<button onclick="getWorkout()">Generate Workout</button>
+
+<pre id="workout"></pre>
+
+<script>
+
+async function calcBMI(){
+const weight=document.getElementById("weight").value
+const height=document.getElementById("height").value
+
+const res=await fetch("http://localhost:5000/bmi",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({weight,height})
+})
+
+const data=await res.json()
+document.getElementById("result").innerText="BMI: "+data.bmi
+}
+
+async function getWorkout(){
+const res=await fetch("http://localhost:5000/workout")
+const data=await res.json()
+
+document.getElementById("workout").innerText=JSON.stringify(data,null,2)
+}
+
+</script>
+
+</body>
+</html>
