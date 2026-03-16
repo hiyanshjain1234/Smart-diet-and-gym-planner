@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Diet & Gym Planner</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#0f172a;
+color:white;
+font-family:Arial;
+flex-direction:column;
+overflow:hidden;
+}
+
+.logo{
+font-size:50px;
+font-weight:bold;
+animation:zoom 2s ease-in-out infinite alternate;
+}
+
+.tagline{
+margin-top:10px;
+font-size:18px;
+opacity:0.8;
+}
+
+.loader{
+margin-top:40px;
+border:6px solid #333;
+border-top:6px solid #22c55e;
+border-radius:50%;
+width:60px;
+height:60px;
+animation:spin 1s linear infinite;
+}
+
+@keyframes zoom{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+.fade{
+animation:fadein 2s ease-in;
+}
+
+@keyframes fadein{
+from{opacity:0}
+to{opacity:1}
+}
+
+</style>
+
+</head>
+
+<body class="fade">
+
+<div class="logo">💪 FitGenie</div>
+<div class="tagline">Smart Diet & Gym Planner</div>
+
+<div class="loader"></div>
+
+<script>
+
+setTimeout(()=>{
+window.location.href="index.html"
+},3000)
+
+</script>
+
+</body>
+</html>
